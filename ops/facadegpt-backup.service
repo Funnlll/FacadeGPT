@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the FacadeGPT database to OSS
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/facadegpt/current
+EnvironmentFile=/etc/facadegpt/facadegpt.env
+ExecStart=/opt/facadegpt/venv/bin/python /opt/facadegpt/current/ops/backup_db.py

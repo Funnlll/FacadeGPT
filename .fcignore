@@ -1,0 +1,54 @@
+# Node.js
+frontend/node_modules/
+frontend/src/
+frontend/package-lock.json
+frontend/vite.config.ts
+frontend/tsconfig.json
+frontend/index.html
+frontend/public/
+
+# Python cache
+.venv/
+.pytest_cache/
+backend/__pycache__/
+backend/**/__pycache__/
+**/*.pyc
+
+# Local development helpers
+.agents/
+.codex/
+.codex-downloads/
+.trae-html-share-packages/
+.uploads/
+
+# Runtime data (ephemeral in FC, recreated in /tmp)
+backend/renders/
+backend/facadegpt.db
+backend/facadegpt.db-wal
+backend/facadegpt.db-shm
+
+# Tests
+backend/tests/
+training/
+
+# Git
+.git/
+.gitignore
+
+# Deployment artifacts
+facadegpt-project-intro/
+比赛文档/
+代际解集/
+简历/
+py for lcc-lcce/
+*.docx
+*.pptx
+*.md
+s.yaml
+.fcignore
+start.py
+.fc-deps/
+package.json
+package-lock.json
+node_modules/
+app.py

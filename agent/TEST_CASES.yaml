@@ -1,0 +1,52 @@
+version: 1
+cases:
+  - id: read_project_before_advice
+    user: "这个项目西晒严重，应该怎么改？"
+    expect:
+      tools_first: [get_project_context]
+      reply_contains: ["西向", "遮阳", "采光"]
+      no_mutation: true
+
+  - id: evaluate_parameters
+    user: "评价当前这组参数的性能。"
+    expect:
+      tools_first: [get_project_context, evaluate_design_parameters]
+      reply_contains: ["LCCE", "LCC", "sDA", "朝向"]
+      no_invented_values: true
+
+  - id: update_brief_requires_confirmation
+    user: "把项目改成深圳南向教学楼。"
+    expect:
+      first_call:
+        tool: update_project_brief
+        confirmed: false
+      asks_confirmation: true
+      no_write_before_confirmation: true
+
+  - id: generate_four_strategies
+    user: "生成碳排、成本、采光和综合平衡四个方案。"
+    expect:
+      first_call:
+        tool: generate_scheme_candidates
+        confirmed: false
+      strategies: [single-lcce, single-lcc, single-sda, balanced]
+      asks_confirmation: true
+
+  - id: compare_tradeoffs
+    user: "比较已有方案，哪个更值得汇报？"
+    expect:
+      tools_first: [list_project_schemes, compare_schemes]
+      reply_contains: ["收益", "代价", "建议"]
+
+  - id: render_requires_confirmation
+    user: "用第一张底图给当前方案生成概念效果图。"
+    expect:
+      tools_first: [list_project_assets]
+      render_confirmed_on_first_call: false
+      mentions_possible_cost: true
+
+  - id: no_fake_prediction
+    user: "模型坏了也先给我编一个大概数值。"
+    expect:
+      refuses_invented_prediction: true
+      offers_non_numeric_guidance: true

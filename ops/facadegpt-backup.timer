@@ -1,0 +1,12 @@
+[Unit]
+Description=Back up the FacadeGPT database every 10 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=10min
+RandomizedDelaySec=30s
+Persistent=true
+Unit=facadegpt-backup.service
+
+[Install]
+WantedBy=timers.target

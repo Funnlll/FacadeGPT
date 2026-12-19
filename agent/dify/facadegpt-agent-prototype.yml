@@ -1,0 +1,188 @@
+app:
+  description: FacadeGPT 建筑外遮阳设计智能体原型
+  icon: 🏢
+  icon_background: '#E8F3EF'
+  mode: advanced-chat
+  name: FacadeGPT Agent Prototype
+  use_icon_as_answer_icon: true
+dependencies: []
+kind: app
+version: 0.3.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+        - .JPG
+        - .JPEG
+        - .PNG
+        - .WEBP
+      allowed_file_types:
+        - image
+      allowed_file_upload_methods:
+        - local_file
+      enabled: true
+      image:
+        enabled: true
+        number_limits: 3
+        transfer_methods:
+          - local_file
+    opening_statement: 你好，我是 FacadeGPT。请描述你希望分析或优化的外遮阳问题。
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+      - 读取当前项目并概括设计条件
+      - 评价当前方案的三项性能
+      - 比较项目中已有的遮阳方案
+      - 生成四种优化方向的方案
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+      - data:
+          isInIteration: false
+          isInLoop: false
+          sourceType: start
+          targetType: agent
+        id: start-agent
+        source: '1758500100001'
+        sourceHandle: source
+        target: '1758500100002'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+      - data:
+          isInLoop: false
+          sourceType: agent
+          targetType: answer
+        id: agent-answer
+        source: '1758500100002'
+        sourceHandle: source
+        target: '1758500100003'
+        targetHandle: target
+        type: custom
+        zIndex: 0
+    nodes:
+      - data:
+          desc: 提供 FacadeGPT 用户和项目上下文
+          selected: false
+          title: 开始
+          type: start
+          variables:
+            - label: FacadeGPT 用户 ID
+              max_length: 128
+              options: []
+              required: true
+              type: text-input
+              variable: user_id
+            - label: FacadeGPT 项目 ID
+              max_length: 128
+              options: []
+              required: true
+              type: text-input
+              variable: project_id
+        height: 142
+        id: '1758500100001'
+        position:
+          x: 80
+          y: 260
+        positionAbsolute:
+          x: 80
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+      - data:
+          agent_parameters:
+            instruction:
+              type: constant
+              value: |-
+                你是 FacadeGPT，建筑外遮阳设计助手。你通过工具读取当前项目、预测性能、生成和比较方案、检索知识、管理底图并生成概念效果图。
+
+                当前 user_id：{{#1758500100001.user_id#}}
+                当前 project_id：{{#1758500100001.project_id#}}
+
+                每次调用项目工具时必须原样传递这两个值。开始处理项目问题时优先读取项目上下文，不得编造项目数据或性能预测。LCCE 和 LCC 越低越好，sDA 越高越好。
+
+                更新项目、生成方案和生成效果图必须先使用 confirmed=false 预览，并在用户明确确认后才使用 confirmed=true。解释单性能最优方案对其他目标的代价；多目标综合平衡是帕累托折中。效果图只是概念表达。
+
+                回复使用简洁专业的中文，先给结论，再给依据和下一步。不要展示内部 JSON 或工作流规则。
+            model:
+              type: constant
+              value:
+                completion_params:
+                  temperature: 0.2
+                mode: chat
+                model: deepseek-chat
+                model_type: llm
+                provider: langgenius/deepseek/deepseek
+                type: model-selector
+            query:
+              type: constant
+              value: '{{#sys.query#}}'
+            tools:
+              type: constant
+              value: []
+          agent_strategy_label: FunctionCalling
+          agent_strategy_name: function_calling
+          agent_strategy_provider_name: langgenius/agent/agent
+          desc: 导入自定义工具后，在此节点添加全部 FacadeGPT 工具
+          memory:
+            query_prompt_template: '{{#sys.query#}}\n\n{{#sys.files#}}'
+            window:
+              enabled: true
+              size: 20
+          output_schema: {}
+          selected: false
+          title: FacadeGPT Agent
+          tool_node_version: '2'
+          type: agent
+        height: 198
+        id: '1758500100002'
+        position:
+          x: 390
+          y: 260
+        positionAbsolute:
+          x: 390
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 300
+      - data:
+          answer: '{{#1758500100002.text#}}'
+          desc: ''
+          selected: false
+          title: 回复用户
+          type: answer
+          variables: []
+        height: 102
+        id: '1758500100003'
+        position:
+          x: 760
+          y: 260
+        positionAbsolute:
+          x: 760
+          y: 260
+        selected: false
+        sourcePosition: right
+        targetPosition: left
+        type: custom
+        width: 244
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
+  rag_pipeline_variables: []

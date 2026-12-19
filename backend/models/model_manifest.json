@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-09-14T17:15:01.970006+00:00",
+  "xgboost_version": "3.2.0",
+  "feature_names": [
+    "hor_depth",
+    "int",
+    "depth",
+    "distance",
+    "wwr",
+    "hori_rot_eff",
+    "ver_rot_eff",
+    "glazing_u_value",
+    "thermal_load_index",
+    "wwr_ver_rot",
+    "wwr_int",
+    "shade_balance",
+    "type_1",
+    "type_2",
+    "type_3",
+    "mat_1",
+    "mat_2",
+    "mat_3",
+    "win_1",
+    "win_2",
+    "win_3",
+    "win_4"
+  ],
+  "orientations": {
+    "南": {
+      "slug": "south",
+      "rows": 1024,
+      "energy_model": "energy_south.json",
+      "sda_model": "sda_south.json",
+      "energy": {
+        "r2": 0.8666,
+        "rmse": 0.570781,
+        "mae": 0.432335
+      },
+      "sda": {
+        "r2": 0.941032,
+        "rmse": 5.705086,
+        "mae": 4.00598
+      },
+      "energy_range": [
+        149.364,
+        158.358
+      ],
+      "sda_range": [
+        0.0,
+        100.0
+      ]
+    },
+    "东": {
+      "slug": "east",
+      "rows": 1023,
+      "energy_model": "energy_east.json",
+      "sda_model": "sda_east.json",
+      "energy": {
+        "r2": 0.807685,
+        "rmse": 0.485464,
+        "mae": 0.357622
+      },
+      "sda": {
+        "r2": 0.92116,
+        "rmse": 6.740981,
+        "mae": 4.558992
+      },
+      "energy_range": [
+        148.974,
+        155.478
+      ],
+      "sda_range": [
+        0.0,
+        100.0
+      ]
+    },
+    "北": {
+      "slug": "north",
+      "rows": 1023,
+      "energy_model": "energy_north.json",
+      "sda_model": "sda_north.json",
+      "energy": {
+        "r2": 0.792178,
+        "rmse": 0.527008,
+        "mae": 0.375047
+      },
+      "sda": {
+        "r2": 0.901941,
+        "rmse": 6.736491,
+        "mae": 4.404004
+      },
+      "energy_range": [
+        147.97602,
+        154.30861
+      ],
+      "sda_range": [
+        0.0,
+        100.0
+      ]
+    },
+    "西": {
+      "slug": "west",
+      "rows": 1024,
+      "energy_model": "energy_west.json",
+      "sda_model": "sda_west.json",
+      "energy": {
+        "r2": 0.848446,
+        "rmse": 0.607585,
+        "mae": 0.454661
+      },
+      "sda": {
+        "r2": 0.914992,
+        "rmse": 6.792538,
+        "mae": 4.507309
+      },
+      "energy_range": [
+        149.84364,
+        158.74032
+      ],
+      "sda_range": [
+        0.0,
+        100.0
+      ]
+    }
+  }
+}

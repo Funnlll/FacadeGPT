@@ -1,0 +1,21 @@
+[Unit]
+Description=FacadeGPT web application
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/facadegpt/current
+EnvironmentFile=/etc/facadegpt/facadegpt.env
+ExecStart=/opt/facadegpt/venv/bin/python /opt/facadegpt/current/server.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
